@@ -134,6 +134,8 @@ export type Thing = {
   readonly spot?: number;
   /** 宝宝在木板上再往后仰多少度（负数往后躺：-70 躺平，-10 坐起来，做仰卧起坐） */
   readonly lean?: number;
+  /** ridecar 前轮卡住后往前栽多少度（正数车头往下） */
+  readonly dive?: number;
 };
 
 /** 舞台上的道具：一个表情符号，或者一个画出来的东西（emoji 和 thing 写一个） */

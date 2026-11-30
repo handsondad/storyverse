@@ -54,7 +54,7 @@ export const PLACES = ["living-room", "dining-room", "bathroom", "hospital", "pa
 export type Place = (typeof PLACES)[number];
 
 /** 画出来的道具（表情符号里没有的东西） */
-export const THINGS = ["pillow", "baby", "band", "ball", "clipper", "box", "tub", "steam", "photo", "board", "trike", "screen", "glasses", "trampoline", "pad", "sofa", "highchair", "cushion", "sock", "shoes", "puddle", "tissue", "phone", "jug", "puzzle"] as const;
+export const THINGS = ["pillow", "baby", "band", "ball", "clipper", "box", "tub", "steam", "photo", "board", "trike", "screen", "glasses", "trampoline", "pad", "sofa", "highchair", "cushion", "sock", "shoes", "puddle", "tissue", "phone", "jug", "puzzle", "ridecar", "manhole"] as const;
 export type ThingKind = (typeof THINGS)[number];
 
 export const TIMES = ["morning", "day", "evening", "night"] as const;

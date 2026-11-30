@@ -751,6 +751,8 @@ function ThingView(p: { x: number; bottom: number; w: number; thing: Thing }) {
     case "phone": return <Phone {...p} />;
     case "jug": return <Jug {...p} />;
     case "puzzle": return <Puzzle {...p} />;
+    case "ridecar": return <RideCar {...p} />;
+    case "manhole": return <Manhole {...p} />;
   }
 }
 
@@ -1976,6 +1978,42 @@ function Screen({ x, bottom, w }: { x: number; bottom: number; w: number }) {
 }
 
 const RIDE_CAR = "#ff6b5b";
+
+/** 空的小汽车（扭扭车）：车头朝右，两个轮子和一个方向盘；tilt 正数就前轮着地、车头往下栽 */
+function RideCar({ x, bottom, w, thing }: { x: number; bottom: number; w: number; thing: Thing }) {
+  const wheel = w * 0.075;
+  const column: Pt = [x + w * 0.17, bottom - w * 0.38];
+  const tilt = thing.dive ?? 0;
+  return (
+    <g transform={tilt ? `rotate(${tilt} ${x - w * 0.24},${bottom - wheel})` : undefined}>
+      <path d={`M ${x + w * 0.21},${bottom - w * 0.2} L ${column[0]},${column[1]}`} fill="none" stroke={INK} strokeWidth={Math.max(8, w * 0.03)} strokeLinecap="round" />
+      <ellipse cx={column[0]} cy={column[1]} rx={w * 0.065} ry={w * 0.022} fill="#4a4a4a" {...line} strokeWidth={5} transform={`rotate(-20 ${column[0]} ${column[1]})`} />
+      <path d={`M ${x - w * 0.36},${bottom - w * 0.09} L ${x - w * 0.37},${bottom - w * 0.22} L ${x + w * 0.03},${bottom - w * 0.22} Q ${x + w * 0.3},${bottom - w * 0.25} ${x + w * 0.39},${bottom - w * 0.18} L ${x + w * 0.41},${bottom - w * 0.09} Z`}
+        fill={RIDE_CAR} {...line} strokeWidth={5} />
+      <path d={`M ${x - w * 0.3},${bottom - w * 0.155} H ${x + w * 0.3}`} stroke="#ffffff" strokeWidth={Math.max(5, w * 0.02)} strokeLinecap="round" opacity={0.75} />
+      <circle cx={x + w * 0.37} cy={bottom - w * 0.165} r={w * 0.025} fill="#ffe08a" {...line} strokeWidth={4} />
+      {[x - w * 0.24, x + w * 0.26].map((cx) => (
+        <g key={cx}>
+          <circle cx={cx} cy={bottom - wheel} r={wheel} fill="#3b3b3b" {...line} strokeWidth={5} />
+          <circle cx={cx} cy={bottom - wheel} r={wheel * 0.4} fill="#d9d9d9" />
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** 地上的井盖：一块圆铁盖，带网格纹 */
+function Manhole({ x, bottom, w }: { x: number; bottom: number; w: number }) {
+  const ry = w * 0.1;
+  return (
+    <g>
+      <ellipse cx={x} cy={bottom - ry * 0.5} rx={w * 0.48} ry={ry} fill="#8d8d8d" {...line} strokeWidth={4} />
+      <ellipse cx={x} cy={bottom - ry * 0.5} rx={w * 0.36} ry={ry * 0.72} fill="none" stroke="#5f5f5f" strokeWidth={Math.max(3, w * 0.015)} />
+      <path d={`M ${x - w * 0.32},${bottom - ry * 0.5} H ${x + w * 0.32}`} stroke="#5f5f5f" strokeWidth={Math.max(3, w * 0.015)} />
+      <path d={`M ${x},${bottom - ry * 1.2} V ${bottom + ry * 0.2}`} stroke="#5f5f5f" strokeWidth={Math.max(3, w * 0.015)} />
+    </g>
+  );
+}
 
 /** 骑在大汽车（扭扭车）上的宝宝：车头朝右，小手扶方向盘，近处那只脚踩在地上蹬 */
 function RideBaby({ x, bottom, w, thing }: { x: number; bottom: number; w: number; thing: Thing }) {

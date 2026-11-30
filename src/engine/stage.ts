@@ -127,6 +127,8 @@ export function thingHeight(t: Thing, size: number): number {
     case "phone": return size * 1.8;
     case "jug": return size * (t.cap === "spill" ? 1 : 1.2);
     case "puzzle": return size * 0.81;
+    case "ridecar": return size * 0.46;
+    case "manhole": return size * 0.2;
   }
 }
 
@@ -168,7 +170,7 @@ export function propFace(p: Prop): { cx: number; cy: number; r: number } | null 
   return null;
 }
 
-const THING_NAMES: Record<Thing["kind"], string> = { pillow: "枕头", baby: "宝宝", band: "腕带", ball: "小球", clipper: "推子", box: "药盒", tub: "澡盆", steam: "热气", photo: "照片", board: "木板", trike: "三轮车", screen: "电脑", glasses: "眼镜", trampoline: "蹦床", pad: "学习机", sofa: "小沙发", highchair: "餐椅", cushion: "垫子", sock: "袜子", shoes: "鞋", puddle: "水", tissue: "纸巾", phone: "手机", jug: "洗衣液", puzzle: "拼图" };
+const THING_NAMES: Record<Thing["kind"], string> = { pillow: "枕头", baby: "宝宝", band: "腕带", ball: "小球", clipper: "推子", box: "药盒", tub: "澡盆", steam: "热气", photo: "照片", board: "木板", trike: "三轮车", screen: "电脑", glasses: "眼镜", trampoline: "蹦床", pad: "学习机", sofa: "小沙发", highchair: "餐椅", cushion: "垫子", sock: "袜子", shoes: "鞋", puddle: "水", tissue: "纸巾", phone: "手机", jug: "洗衣液", puzzle: "拼图", ridecar: "小车", manhole: "井盖" };
 
 /** 检查器报问题时怎么称呼一个道具 */
 export function propName(p: Prop): string {
