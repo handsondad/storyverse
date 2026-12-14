@@ -931,13 +931,29 @@ function Phone({ x, bottom, w, thing }: { x: number; bottom: number; w: number; 
   const st = Math.max(3, w * 0.012);
   const id = `phone-${Math.round(x)}-${Math.round(bottom)}-${Math.round(w)}`;
   const ad = thing.show === "ad";
+  const call = thing.show === "call";
   return (
     <g>
       <rect x={L} y={T} width={w} height={h} rx={w * 0.12} fill="#2f2f3a" {...line} strokeWidth={Math.max(5, w * 0.02)} />
       <rect x={x - w * 0.12} y={T + b * 0.7} width={w * 0.24} height={b * 0.55} rx={b * 0.28} fill="#55556a" />
       <clipPath id={id}><rect x={sx} y={sy} width={sw} height={sh} rx={w * 0.05} /></clipPath>
       <g clipPath={`url(#${id})`}>
-        {ad ? (
+        {call ? (
+          <>
+            <rect x={sx} y={sy} width={sw} height={sh} fill="#bcd7ef" />
+            <path d={`M ${sx},${sy + sh} Q ${sx + sw * 0.5},${sy + sh * 0.55} ${sx + sw},${sy + sh} Z`} fill="#5b8fc7" />
+            <rect x={sx + sw * 0.18} y={sy + sh * 0.66} width={sw * 0.64} height={sh * 0.34} rx={sw * 0.16} fill="#5b9bd5" {...line} strokeWidth={st} />
+            <ellipse cx={x} cy={sy + sh * 0.42} rx={sw * 0.27} ry={sh * 0.27} fill="#f6d2b8" {...line} strokeWidth={st} />
+            <path d={`M ${x - sw * 0.27},${sy + sh * 0.36} Q ${x},${sy + sh * 0.06} ${x + sw * 0.27},${sy + sh * 0.36} Q ${x + sw * 0.18},${sy + sh * 0.22} ${x},${sy + sh * 0.22} Q ${x - sw * 0.18},${sy + sh * 0.22} ${x - sw * 0.27},${sy + sh * 0.36} Z`} fill="#4a4a4a" />
+            <ellipse cx={x - sw * 0.11} cy={sy + sh * 0.42} rx={sw * 0.09} ry={sw * 0.075} fill="#ffffff" fillOpacity={0.55} stroke={INK} strokeWidth={st} />
+            <ellipse cx={x + sw * 0.11} cy={sy + sh * 0.42} rx={sw * 0.09} ry={sw * 0.075} fill="#ffffff" fillOpacity={0.55} stroke={INK} strokeWidth={st} />
+            <path d={`M ${x - sw * 0.02},${sy + sh * 0.42} H ${x + sw * 0.02}`} stroke={INK} strokeWidth={st} />
+            <circle cx={x - sw * 0.11} cy={sy + sh * 0.42} r={sw * 0.018} fill={INK} />
+            <circle cx={x + sw * 0.11} cy={sy + sh * 0.42} r={sw * 0.018} fill={INK} />
+            <path d={`M ${x - sw * 0.05},${sy + sh * 0.54} Q ${x},${sy + sh * 0.59} ${x + sw * 0.05},${sy + sh * 0.54}`} fill="none" stroke={INK} strokeWidth={st * 0.8} strokeLinecap="round" />
+            <circle cx={sx + sw * 0.13} cy={sy + sh * 0.1} r={sw * 0.06} fill="#4ade80" stroke={INK} strokeWidth={st * 0.8} />
+          </>
+        ) : ad ? (
           <>
             <rect x={sx} y={sy} width={sw} height={sh} fill="#ffd84d" />
             {[0.2, 0.5, 0.8].map((k) => <circle key={k} cx={sx + sw * k} cy={sy + sh * (k === 0.5 ? 0.78 : 0.24)} r={sw * 0.08} fill="#ffe98f" />)}
@@ -1834,9 +1850,10 @@ function LearningPad({ x, bottom, w, thing }: { x: number; bottom: number; w: nu
       <circle cx={L + w - b * 0.5} cy={T + h / 2} r={b * 0.22} fill="#ffffff" stroke={INK} strokeWidth={stroke} />
       <rect x={sx} y={sy} width={sw} height={sh} rx={w * 0.02} fill="#ffffff" stroke={INK} strokeWidth={stroke} />
       <rect x={sx} y={sy} width={sw} height={head} rx={w * 0.02} fill="#ff9f43" />
-      <text x={sx + sw * 0.06} y={sy + head / 2} fontSize={head * 0.62} dominantBaseline="central" fill="#ffffff" className="story-font">{thing.game ? "认一认" : "儿歌"}</text>
-      {thing.game && <PadGame sx={sx} sy={sy + head} sw={sw} sh={sh - head} game={thing.game} stroke={stroke} />}
-      {!thing.game && PAD_ROWS.map((len, i) => {
+      <text x={sx + sw * 0.06} y={sy + head / 2} fontSize={head * 0.62} dominantBaseline="central" fill="#ffffff" className="story-font">{thing.paint ? "涂一涂" : thing.game ? "认一认" : "儿歌"}</text>
+      {thing.paint && <PadPaint sx={sx} sy={sy + head} sw={sw} sh={sh - head} paint={thing.paint} stroke={stroke} />}
+      {thing.game && !thing.paint && <PadGame sx={sx} sy={sy + head} sw={sw} sh={sh - head} game={thing.game} stroke={stroke} />}
+      {!thing.game && !thing.paint && PAD_ROWS.map((len, i) => {
         const cy = sy + head + rowH * (i + 0.5);
         return (
           <g key={i}>
@@ -1848,8 +1865,8 @@ function LearningPad({ x, bottom, w, thing }: { x: number; bottom: number; w: nu
           </g>
         );
       })}
-      {!thing.game && <rect x={sx + sw * 0.955} y={sy + head + rowH * 0.3} width={sw * 0.016} height={sh * 0.25} rx={sw * 0.008} fill="#c9d2dc" />}
-      {pick !== undefined && !thing.game && (() => {
+      {!thing.game && !thing.paint && <rect x={sx + sw * 0.955} y={sy + head + rowH * 0.3} width={sw * 0.016} height={sh * 0.25} rx={sw * 0.008} fill="#c9d2dc" />}
+      {pick !== undefined && !thing.game && !thing.paint && (() => {
         const tip: Pt = [iconX + rowH * 0.4, sy + head + rowH * (pick + 0.8)];
         const fist: Pt = [tip[0] + rowH * 0.55, tip[1] + rowH * 1.1];
         const finger = `M ${tip[0]},${tip[1]} L ${fist[0]},${fist[1]}`;
@@ -1869,6 +1886,74 @@ function LearningPad({ x, bottom, w, thing }: { x: number; bottom: number; w: nu
 /** 一簇火苗：底在 (cx, base)，往上蹿 h 高 */
 function flame(cx: number, base: number, w: number, h: number): string {
   return `M ${cx},${base} C ${cx - w * 0.62},${base} ${cx - w * 0.5},${base - h * 0.45} ${cx - w * 0.12},${base - h * 0.62} C ${cx - w * 0.16},${base - h * 0.8} ${cx},${base - h * 0.9} ${cx + w * 0.06},${base - h} C ${cx + w * 0.12},${base - h * 0.72} ${cx + w * 0.56},${base - h * 0.5} ${cx + w * 0.5},${base - h * 0.2} C ${cx + w * 0.48},${base} ${cx + w * 0.2},${base} ${cx},${base} Z`;
+}
+
+/** 学习机里涂色小游戏：左边色板，右边图形。bike 简单自行车；bike-done 涂对了；volley 颜色多、形状碎的排球 */
+function PadPaint({ sx, sy, sw, sh, paint, stroke }: { sx: number; sy: number; sw: number; sh: number; paint: "bike" | "bike-done" | "volley"; stroke: number }) {
+  const st = { stroke: INK, strokeWidth: stroke, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+  const palette = paint === "volley"
+    ? ["#ff5a5a", "#ff9f43", "#ffd84d", "#9ed67b", "#4fb3ff", "#8b7ad8", "#f48fb1", "#3d3d4d"]
+    : ["#ff5a5a", "#4fb3ff", "#ffd84d", "#3d3d4d"];
+  const barW = sw * 0.16;
+  const chip = (sh - stroke) / palette.length;
+  const done = paint === "bike-done";
+  const cx = sx + sw * 0.58;
+  const cy = sy + sh * 0.52;
+  const u = Math.min(sw, sh) / 10;
+  return (
+    <g>
+      <rect x={sx + stroke / 2} y={sy} width={sw - stroke} height={sh - stroke / 2} fill="#fff8ef" />
+      {palette.map((c, i) => (
+        <rect key={c} x={sx + stroke} y={sy + chip * i + stroke * 0.4} width={barW - stroke} height={chip * 0.82} rx={chip * 0.12} fill={c} {...st} />
+      ))}
+      {paint === "volley" ? (() => {
+        const r = u * 3.2;
+        const pt = (deg: number, t = 1): Pt => [cx + Math.cos((deg - 90) * Math.PI / 180) * r * t, cy + Math.sin((deg - 90) * Math.PI / 180) * r * t];
+        const wedges: { a0: number; a1: number; c: string }[] = [
+          { a0: -20, a1: 40, c: "#ff5a5a" },
+          { a0: 40, a1: 95, c: "#4fb3ff" },
+          { a0: 95, a1: 150, c: "#ffd84d" },
+          { a0: 150, a1: 210, c: "#9ed67b" },
+          { a0: 210, a1: 270, c: "#8b7ad8" },
+          { a0: 270, a1: 340, c: "#f48fb1" },
+        ];
+        return (
+          <g>
+            <circle cx={cx} cy={cy} r={r} fill="#ffffff" {...st} />
+            {wedges.map(({ a0, a1, c }, i) => {
+              const [x0, y0] = pt(a0);
+              const [x1, y1] = pt(a1);
+              const large = a1 - a0 > 180 ? 1 : 0;
+              return <path key={i} d={`M ${cx},${cy} L ${x0},${y0} A ${r},${r} 0 ${large} 1 ${x1},${y1} Z`} fill={c} opacity={0.85} stroke={INK} strokeWidth={stroke * 0.7} />;
+            })}
+            <path d={`M ${pt(0)[0]},${pt(0)[1]} Q ${cx},${cy} ${pt(120)[0]},${pt(120)[1]}`} fill="none" stroke={INK} strokeWidth={stroke} />
+            <path d={`M ${pt(120)[0]},${pt(120)[1]} Q ${cx},${cy} ${pt(240)[0]},${pt(240)[1]}`} fill="none" stroke={INK} strokeWidth={stroke} />
+            <path d={`M ${pt(240)[0]},${pt(240)[1]} Q ${cx},${cy} ${pt(360)[0]},${pt(360)[1]}`} fill="none" stroke={INK} strokeWidth={stroke} />
+            <circle cx={cx} cy={cy} r={r} fill="none" {...st} />
+          </g>
+        );
+      })() : (
+        <g>
+          {([-1.7, 1.55] as const).map((k) => (
+            <g key={k}>
+              <circle cx={cx + u * k} cy={cy + u * 1.35} r={u * 1.15} fill={done ? "#3d3d4d" : "#ffffff"} {...st} />
+              <circle cx={cx + u * k} cy={cy + u * 1.35} r={u * 0.35} fill={done ? "#c9d2dc" : "#ffffff"} stroke={INK} strokeWidth={stroke * 0.7} />
+            </g>
+          ))}
+          <path
+            d={`M ${cx - u * 1.7},${cy + u * 1.35} L ${cx - u * 0.55},${cy - u * 0.55} L ${cx + u * 1.1},${cy - u * 0.55} L ${cx + u * 1.55},${cy + u * 1.35} M ${cx - u * 0.55},${cy - u * 0.55} L ${cx - u * 0.15},${cy - u * 1.55} M ${cx + u * 1.1},${cy - u * 0.55} L ${cx + u * 1.85},${cy - u * 1.35}`}
+            fill="none"
+            stroke={done ? "#ff5a5a" : INK}
+            strokeWidth={stroke * (done ? 1.35 : 1)}
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+          <rect x={cx - u * 0.45} y={cy - u * 1.85} width={u * 0.9} height={u * 0.35} rx={u * 0.1} fill={done ? "#ffd84d" : "#ffffff"} {...st} />
+          <path d={`M ${cx + u * 1.85},${cy - u * 1.35} L ${cx + u * 2.25},${cy - u * 1.85}`} fill="none" stroke={done ? "#4fb3ff" : INK} strokeWidth={stroke} strokeLinecap="round" />
+        </g>
+      )}
+    </g>
+  );
 }
 
 /** 学习机里拼音认物的小游戏：草地上一辆小红车（右上角写着拼音 qì chē）；play 只有小车，boom 冒火的炮弹正飞过来，fire 小车着火冒烟了 */

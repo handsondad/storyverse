@@ -123,13 +123,15 @@ export function checkStory(story) {
       if (p.thing?.specs && !(p.thing.kind === "baby" && p.thing.move)) say(where, "specs 只给 crawl / sit / stand 的宝宝用");
       if (p.thing?.pick !== undefined && (p.thing.kind !== "pad" || ![0, 1, 2, 3, 4, 5].includes(p.thing.pick))) say(where, "pick 只给 pad 用，是 0～5");
       if (p.thing?.game && (p.thing.kind !== "pad" || !["play", "boom", "fire"].includes(p.thing.game))) say(where, "game 只给 pad 用，只能是 play / boom / fire");
+      if (p.thing?.paint && (p.thing.kind !== "pad" || !["bike", "bike-done", "volley"].includes(p.thing.paint))) say(where, "paint 只给 pad 用，只能是 bike / bike-done / volley");
       if (p.thing?.game && p.thing.pick !== undefined) say(where, "pad 写了 game 就没有儿歌列表，别再写 pick");
+      if (p.thing?.paint && (p.thing.pick !== undefined || p.thing.game)) say(where, "pad 写了 paint 就别再写 pick 或 game");
       if (p.thing?.reach && !(p.thing.kind === "baby" && p.thing.move === "stand")) say(where, "reach 只给 stand 的宝宝用");
       if ((p.thing?.sick || p.thing?.patch || p.thing?.color || p.thing?.blow) && !(p.thing.kind === "baby" && p.thing.move)) say(where, "sick、patch、color、blow 只给 crawl / sit 的宝宝用");
       if (p.thing?.kind === "box" && !p.thing.label) say(where, "药盒要写 label：盒子上的药名");
       if (p.thing?.worn && (p.thing.kind !== "sock" || p.thing.worn !== "wrong")) say(where, "worn 只给 sock 用，只能是 wrong");
       if (p.thing?.messy && p.thing.kind !== "shoes") say(where, "messy 只给 shoes 用");
-      if (p.thing?.show && (p.thing.kind !== "phone" || !["swipe", "ad"].includes(p.thing.show))) say(where, "show 只给 phone 用，只能是 swipe / ad");
+      if (p.thing?.show && (p.thing.kind !== "phone" || !["swipe", "ad", "call"].includes(p.thing.show))) say(where, "show 只给 phone 用，只能是 swipe / ad / call");
       if (p.thing?.cap && (p.thing.kind !== "jug" || !["off", "spill"].includes(p.thing.cap))) say(where, "cap 只给 jug 用，只能是 off / spill");
       if (p.thing?.pieces && (p.thing.kind !== "puzzle" || !["mixed", "torn"].includes(p.thing.pieces))) say(where, "pieces 只给 puzzle 用，只能是 mixed / torn");
       if (p.thing?.kick && (p.thing.diaper || p.thing.navel)) say(where, "侧面蹬腿的宝宝穿连体衣，不写 diaper、navel");
