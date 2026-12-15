@@ -43,7 +43,7 @@ const story: Story = {
           props: [pad(0.68, 205, 280, "bike")],
           beats: [
             { caption: "2026年12月12日，小念和爸爸玩小天才。" },
-            { caption: "里面有涂色游戏，图形可多了。" },
+            { caption: "涂色游戏里，图形可多了。" },
           ],
         },
         {
@@ -52,7 +52,7 @@ const story: Story = {
           actors: [],
           props: [pad(0.5, 160, 620, "bike")],
           beats: [
-            { caption: "小念选了一辆自行车——简单！" },
+            { caption: "小念选了自行车——简单！" },
           ],
         },
         {
@@ -61,7 +61,7 @@ const story: Story = {
           actors: [{ who: "nian", at: 0.36, pose: "point", face: "proud", facing: "right" }],
           props: [pad(0.72, 205, 260, "bike-done")],
           beats: [
-            { caption: "颜色不多，小念一下就涂对了。" },
+            { caption: "颜色不多，一下就涂对了。" },
             { say: "nian", text: "涂好啦！" },
           ],
         },
@@ -79,7 +79,7 @@ const story: Story = {
           ],
           props: [pad(0.66, 205, 280, "volley")],
           beats: [
-            { caption: "他又换了一张图——排球。" },
+            { caption: "他又换了一张——排球。" },
             { say: "nian", text: "要这个！" },
           ],
         },
@@ -89,7 +89,7 @@ const story: Story = {
           actors: [],
           props: [pad(0.5, 160, 620, "volley")],
           beats: [
-            { caption: "颜色一大堆，形状也碎碎的。" },
+            { caption: "颜色一大堆，形状也碎。" },
           ],
         },
         {
@@ -124,7 +124,7 @@ const story: Story = {
             { who: "nian", at: 0.7, pose: "stand", face: "proud", facing: "left" },
           ],
           beats: [
-            { caption: "「复杂」这两个字，用得太准了。" },
+            { caption: "「复杂」用得太准了。" },
             { say: "dad", text: "他什么时候学会的？", kind: "thought" },
           ],
         },
@@ -133,7 +133,7 @@ const story: Story = {
           shot: "medium",
           actors: [{ who: "dad", at: 0.5, pose: "run", face: "surprised", facing: "right" }],
           beats: [
-            { caption: "爸爸赶紧跑去告诉妈妈。" },
+            { caption: "他赶紧跑去找妈妈。" },
             { say: "dad", text: "妈妈！你听——", kind: "shout" },
           ],
         },
@@ -163,8 +163,8 @@ const story: Story = {
             { who: "nian", at: 0.62, pose: "cheer", face: "happy", facing: "left" },
           ],
           beats: [
-            { caption: "妈妈听了，直夸小念的语言能力。" },
-            { say: "mom", text: "哎呀，说得太好了！" },
+            { caption: "妈妈听了，直夸他的语言能力。" },
+            { say: "mom", text: "用得真准，太厉害了！" },
           ],
         },
       ],
