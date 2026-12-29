@@ -1,4 +1,7 @@
 import type { Story } from "../story/types.ts";
+import littleSinger from "./little-singer/story.ts";
+import dadIsHome from "./dad-is-home/story.ts";
+import littleChatty from "./little-chatty/story.ts";
 import tooHard from "./too-hard/story.ts";
 import videoCall from "./video-call/story.ts";
 import smallCar from "./small-car/story.ts";
@@ -48,7 +51,7 @@ import highChair from "./high-chair/story.ts";
 import wrongMuseum from "./wrong-museum/story.ts";
 
 /** 书架上的故事，按发布先后排 */
-export const STORIES: readonly Story[] = [wrongMuseum, glowingBoots, highChair, latexPillow, born, bellyButton, kickBall, yummyToes, bedEdge, laoyeBirthday, firstCold, vaccine, crawlCourt, bathBasin, hotWater, littleRider, firstBirthday, littleGuitar, balanceBoard, littleDriver, littleCoder, bigGlasses, littleGenius, littleSofa, brokenChair, doItMyself, tidyGuard, littleHelper, bigName, watchAds, ning, strongHands, smellFirst, storyTime, puzzleTime, fireTruck, hideAndSeek, stye, saveMe, echoTeacher, imAngry, momSquash, iTeachDad, byeByeLaoye, smallCar, videoCall, tooHard];
+export const STORIES: readonly Story[] = [wrongMuseum, glowingBoots, highChair, latexPillow, born, bellyButton, kickBall, yummyToes, bedEdge, laoyeBirthday, firstCold, vaccine, crawlCourt, bathBasin, hotWater, littleRider, firstBirthday, littleGuitar, balanceBoard, littleDriver, littleCoder, bigGlasses, littleGenius, littleSofa, brokenChair, doItMyself, tidyGuard, littleHelper, bigName, watchAds, ning, strongHands, smellFirst, storyTime, puzzleTime, fireTruck, hideAndSeek, stye, saveMe, echoTeacher, imAngry, momSquash, iTeachDad, byeByeLaoye, smallCar, videoCall, tooHard, littleChatty, dadIsHome, littleSinger];
 
 export function storyById(id: string): Story | undefined {
   return STORIES.find((s) => s.id === id);
